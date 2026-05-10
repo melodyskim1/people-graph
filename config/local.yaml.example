@@ -1,0 +1,54 @@
+# Copy this file to config/local.yaml and fill in your own values.
+# config/local.yaml is gitignored — your private data never gets committed.
+#
+# Anything you set here shadows the defaults in config/default.yaml.
+# Remove (or comment out) any keys you don't care to override.
+
+user:
+  name: "Your Name"
+  email_addresses:
+    - "you@gmail.com"
+    - "you@work.com"
+  # Find your Beeper handle by opening ~/Library/Application Support/BeeperTexts
+  # and looking at any chat — your sender ID is usually @<handle>:beeper.com.
+  beeper_self_patterns:
+    - "^@you:beeper\\.com"
+    - "^@you[\\.:]"
+
+paths:
+  # If you use Obsidian, point this at your vault root.
+  vault_base: "${HOME}/Documents/Obsidian/MyVault"
+
+# Person slugs you've curated manually — pipeline will skip these on
+# auto-overwrite and only append additive sections to them.
+protected_person_ids:
+  - "mom"
+  - "best-friend"
+
+# Domains that should never be archived/filtered (e.g. employer, close
+# collaborators, anything you'd hate to lose).
+protected_domains:
+  - "yourcompany.com"
+
+# Family addresses — used to build a "family" cohort and label it
+# correctly. The label string is just a comment for your reference.
+family:
+  addresses:
+    "mom@example.com": "mom"
+    "dad@example.com": "dad"
+    "sister@example.com": "sister"
+  cohort_id: "family"
+  cohort_name: "Family"
+
+# Heuristic keywords for cohort detection — extend the defaults.
+# Useful if you have a tight community (church, fraternity, alumni group,
+# professional cohort) that has its own recognizable vocabulary.
+heuristics:
+  faith_keywords:
+    - "psalm"
+    - "scripture"
+    - "sermon"
+
+style:
+  voice: "wikipedia"          # or "warm"
+  pii_posture: "conservative" # "liberal" / "conservative" / "minimal"

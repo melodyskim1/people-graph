@@ -1,0 +1,130 @@
+# people-graph default configuration.
+#
+# Don't edit this file. Instead, copy config/local.yaml.example to
+# config/local.yaml and override only the keys you care about.
+#
+# Local values shadow defaults. Anything you don't set here uses what's below.
+
+user:
+  # Your name as it will appear in narration prompts.
+  # The system writes "between {name} and another person" etc.
+  name: "you"
+
+  # Your email addresses. Used to detect outbound vs inbound mail.
+  email_addresses: []
+
+  # Your Beeper Matrix IDs (regex patterns matched against sender IDs).
+  # Used to detect "from me" in Beeper messages. Find yours in
+  # ~/Library/Application Support/BeeperTexts — usually @<handle>:beeper.com.
+  beeper_self_patterns: []
+
+# ─── Where data lives ────────────────────────────────────────────────────
+
+paths:
+  # Root of your Obsidian vault (or any folder where you want output .md files).
+  # Supports ${HOME} and ${VAULT_BASE}.
+  vault_base: "${HOME}/people-graph-vault"
+
+  # Subdir under vault_base where {slug}.md files are written.
+  people_subdir: "people"
+  events_subdir: "people/events"
+  groups_subdir: "people/groups"
+
+  # Working directory for the SQLite DB, prompt queues, raw exports.
+  # Not under vault by default — data files don't belong in your notes.
+  data_dir: "${HOME}/.people-graph"
+
+  # OAuth credentials live here. You'll be walked through obtaining
+  # credentials.json from Google Cloud Console during setup.
+  oauth_dir: "${HOME}/.config/people-graph"
+
+# ─── Time windows + sampling thresholds ─────────────────────────────────
+
+time_windows:
+  # Cutoff for "recent" message ingest. Messages older than this are skipped.
+  message_history_years: 5
+
+  # Cutoff for full-history email backfill. Set to null for "everything".
+  email_history_years: null
+
+sampling:
+  # Maximum messages per quarter passed to the rollup LLM prompt.
+  max_per_quarter: 120
+
+  # Maximum messages in single-prompt narration (lite mode).
+  max_lite: 150
+
+  # Number of recent messages shown at the top of each person.md file.
+  recent_message_limit: 10
+
+  # Don't generate a quarter rollup or narration for persons under this threshold.
+  min_messages_to_narrate_messaging: 100
+  min_messages_to_narrate_email: 25
+
+# ─── What to protect ────────────────────────────────────────────────────
+
+# These all default to empty. Set them in config/local.yaml.
+
+# Person slugs whose .md files should NEVER be auto-overwritten.
+# Useful for files you've curated manually. Pipeline appends additive
+# sections (## iMessage history etc.) but never touches existing content.
+protected_person_ids: []
+
+# Email domains that are always preserved during sweep/triage.
+protected_domains: []
+
+# Sender patterns (substrings or regexes) that must never be filtered out.
+protected_sender_patterns: []
+
+# ─── Heuristics for cohort + event detection ────────────────────────────
+
+heuristics:
+  # Keywords that signal a faith / religious community cohort.
+  # Default is empty; populate in local config if relevant to you.
+  faith_keywords: []
+
+  # Keywords that signal a workplace context.
+  workplace_keywords: ["meeting", "sync", "standup", "1:1", "review"]
+
+  # Event-type keyword sets. Each list signals the event type if matched
+  # in subject/body. Used by the cohort+event heuristic.
+  event_keywords:
+    wedding: ["wedding", "engagement", "save the date", "rsvp"]
+    shower: ["baby shower", "bridal shower"]
+    memorial: ["memorial", "funeral", "celebration of life", "obituary"]
+    birthday: ["birthday party", "birthday dinner"]
+    travel: ["itinerary", "flight confirmation", "hotel reservation"]
+
+# ─── Family / personal cohort defaults ──────────────────────────────────
+
+family:
+  # Emails belonging to family members. Used to seed a "family" cohort.
+  # Format: { address: "label" } — label is just for your notes.
+  addresses: {}
+
+  # Slug + display name for the family cohort if family.addresses is set.
+  cohort_id: "family"
+  cohort_name: "Family"
+
+# ─── Output style ───────────────────────────────────────────────────────
+
+style:
+  # Voice for narration. Options: "wikipedia" (terse, reference-style)
+  # or "warm" (friendlier, first-person-aware).
+  voice: "wikipedia"
+
+  # PII posture. Options:
+  # - "liberal": include contact info, employer, public details freely
+  # - "conservative": skip health, financial, relationship-struggle details
+  # - "minimal": skip anything beyond name + last-contact + cadence
+  pii_posture: "conservative"
+
+  # Sections to include per person file. Comment out any you don't want.
+  sections:
+    - summary
+    - relationship_arc
+    - notable_threads
+    - cadence
+    - intros
+    - open_questions
+    - notes

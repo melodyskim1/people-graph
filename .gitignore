@@ -1,0 +1,39 @@
+# Local config — contains private data (family addresses, protected slugs, etc.)
+config/local.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OAuth + secrets
+credentials.json
+token.json
+*.pem
+.env
+.env.local
+
+# Generated data — your vault, your DB, prompt queues
+people_graph_data/
+*.sqlite
+*.sqlite3
+*.db
+archive/llm-jobs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
